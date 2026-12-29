@@ -36,39 +36,20 @@ function catalog(){
   d.onclick=choose;d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose()}};$("catalog").appendChild(d);
  });
 }
+const spriteAtlas=new Image();
+let spriteReady=false;
+spriteAtlas.onload=()=>{spriteReady=true;draw()};
+spriteAtlas.src="./assets/engine-parts.svg";
+const spriteCells={block:0,crank:1,pistons:2,rods:3,head:4,cam:5,intake:6,fuel:7,exhaust:8,turbo:9};
 function drawPart(id,v){
- const p=getPart(id),x=v.x*CELL,y=v.y*CELL,w=v.w*CELL,h=v.h*CELL,cx=x+w/2,cy=y+h/2;
- ctx.save();ctx.translate(x,y);
- const rounded=(xx,yy,ww,hh,r,fill,stroke="#24333b")=>{ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(xx,yy,ww,hh,r);ctx.fill();ctx.stroke()};
- const metal="#9aabb3",dark="#354751",light="#c2cdd1",gold="#d69a43";
- // Every installed component is a distinct 2D illustration, not a text tile.
- if(id==="block"){
-  rounded(3,4,w-6,h-8,8,"#627987");rounded(12,10,w-24,h-20,5,"#344954");
-  for(let n=0;n<4;n++){ctx.fillStyle="#17252d";ctx.beginPath();ctx.arc(25+n*48,h*.48,17,0,Math.PI*2);ctx.fill();ctx.strokeStyle=metal;ctx.lineWidth=4;ctx.stroke()}
-  ctx.fillStyle=light;ctx.font="bold 11px Arial";ctx.textAlign="center";ctx.fillText("INLINE ENGINE BLOCK",w/2,h-12);
- }else if(id==="crank"){
-  ctx.strokeStyle=metal;ctx.lineWidth=7;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(8,h/2);ctx.lineTo(w-8,h/2);ctx.stroke();
-  for(let n=0;n<4;n++){const xx=18+n*(w-36)/3;ctx.fillStyle=gold;ctx.beginPath();ctx.arc(xx,h/2,8,0,Math.PI*2);ctx.fill();ctx.strokeStyle=dark;ctx.lineWidth=2;ctx.stroke()}
- }else if(id==="pistons"){
-  for(let n=0;n<4;n++){const xx=8+n*(w-34)/3;rounded(xx,4,25,h-8,4,light,dark);ctx.strokeStyle=dark;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(xx+4,12);ctx.lineTo(xx+21,12);ctx.moveTo(xx+4,17);ctx.lineTo(xx+21,17);ctx.stroke();ctx.fillStyle=gold;ctx.fillRect(xx+10,h-13,5,8)}
- }else if(id==="rods"){
-  ctx.strokeStyle=metal;ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(12,h/2);ctx.lineTo(w-12,h/2);ctx.stroke();
-  [12,w-12].forEach(xx=>{ctx.fillStyle=gold;ctx.beginPath();ctx.arc(xx,h/2,7,0,Math.PI*2);ctx.fill();ctx.strokeStyle=dark;ctx.lineWidth=2;ctx.stroke()});
- }else if(id==="head"){
-  rounded(3,5,w-6,h-10,7,"#84959d");for(let n=0;n<4;n++){const xx=22+n*48;ctx.fillStyle="#263943";ctx.beginPath();ctx.arc(xx,h/2,10,0,Math.PI*2);ctx.fill();ctx.strokeStyle=gold;ctx.lineWidth=3;ctx.stroke()}
-  ctx.fillStyle=light;ctx.font="bold 10px Arial";ctx.textAlign="center";ctx.fillText("CYLINDER HEAD",w/2,h-8);
- }else if(id==="cam"){
-  ctx.strokeStyle=metal;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(7,h/2);ctx.lineTo(w-7,h/2);ctx.stroke();for(let n=0;n<6;n++){const xx=15+n*(w-30)/5;ctx.fillStyle=gold;ctx.beginPath();ctx.ellipse(xx,h/2-5,7,12,n*.4,0,Math.PI*2);ctx.fill()}
- }else if(id==="intake"||id==="exhaust"){
-  const col=id==="intake"?"#6e9ba9":"#b47b50";rounded(4,5,w-8,h-10,6,col);
-  for(let n=0;n<4;n++){const xx=14+n*(w-28)/3;ctx.strokeStyle=light;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(xx,h-8);ctx.quadraticCurveTo(xx-5,h/2,xx+5,8);ctx.stroke()}
- }else if(id==="fuel"){
-  rounded(4,4,w-8,h-8,6,"#a77d42");ctx.fillStyle=light;ctx.fillRect(w/2-3,8,6,h-16);ctx.fillStyle=gold;ctx.beginPath();ctx.arc(w/2,h/2,6,0,Math.PI*2);ctx.fill();
- }else if(id==="turbo"){
-  ctx.fillStyle="#477b8b";ctx.strokeStyle=light;ctx.lineWidth=3;ctx.beginPath();ctx.arc(w/2,h/2,Math.min(w,h)*.38,0,Math.PI*2);ctx.fill();ctx.stroke();
-  ctx.fillStyle="#263943";ctx.beginPath();ctx.arc(w/2,h/2,Math.min(w,h)*.2,0,Math.PI*2);ctx.fill();ctx.strokeStyle=gold;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(w/2,h/2);ctx.lineTo(w*.82,h*.22);ctx.stroke();
+ const x=v.x*CELL,y=v.y*CELL,w=v.w*CELL,h=v.h*CELL,cell=spriteCells[id];
+ if(spriteReady&&cell!==undefined){
+  const sx=(cell%5)*160,sy=Math.floor(cell/5)*120,scale=Math.min((w-8)/160,(h-8)/120),dw=160*scale,dh=120*scale;
+  ctx.drawImage(spriteAtlas,sx,sy,160,120,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+ }else{
+  ctx.fillStyle="#536b77";ctx.strokeStyle="#d1a15b";ctx.lineWidth=2;ctx.fillRect(x+3,y+3,w-6,h-6);ctx.strokeRect(x+3,y+3,w-6,h-6);
+  ctx.fillStyle="#f1f5f6";ctx.font="bold 12px Arial";ctx.textAlign="center";ctx.fillText(getPart(id).symbol,x+w/2,y+h/2+4);
  }
- ctx.restore();
 }
 function draw(){
  ctx.clearRect(0,0,900,510);ctx.fillStyle="#172630";ctx.fillRect(0,0,900,510);
