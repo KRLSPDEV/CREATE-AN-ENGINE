@@ -44,8 +44,8 @@ const spriteCells={block:0,crank:1,pistons:2,rods:3,head:4,cam:5,intake:6,fuel:7
 function drawPart(id,v){
  const x=v.x*CELL,y=v.y*CELL,w=v.w*CELL,h=v.h*CELL,cell=spriteCells[id];
  if(spriteReady&&cell!==undefined){
-  const sx=(cell%5)*160,sy=Math.floor(cell/5)*120,scale=Math.min((w-8)/160,(h-8)/120),dw=160*scale,dh=120*scale;
-  ctx.drawImage(spriteAtlas,sx,sy,160,120,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+  const sx=(cell%5)*160,sy=Math.floor(cell/5)*120;
+  ctx.drawImage(spriteAtlas,sx,sy,160,120,x+2,y+2,w-4,h-4);
  }else{
   ctx.fillStyle="#536b77";ctx.strokeStyle="#d1a15b";ctx.lineWidth=2;ctx.fillRect(x+3,y+3,w-6,h-6);ctx.strokeRect(x+3,y+3,w-6,h-6);
   ctx.fillStyle="#f1f5f6";ctx.font="bold 12px Arial";ctx.textAlign="center";ctx.fillText(getPart(id).symbol,x+w/2,y+h/2+4);
