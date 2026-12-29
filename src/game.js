@@ -55,7 +55,7 @@ function update(){
  $("credits").textContent=credits+" CR";$("mission").textContent=tested?"Mission complete!":"Mission in progress";$("test").textContent=tested?"Test complete":"Not tested";
  catalog();draw();
 }
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b));$("catalogPanel").hidden=mode!=="free";$("careerPanel").hidden=mode!=="career"});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b));$("catalogPanel").hidden=false;$("careerPanel").hidden=mode!=="career"});
 $("remove").onclick=()=>{const id=Object.keys(installed).at(-1);if(!id){note("No installed parts to remove.");return}delete installed[id];tested=false;save();update();note("Removed "+parts.find(p=>p.id===id).name+".")};
 $("reset").onclick=()=>{if(!confirm("Reset your engine build?"))return;installed={};selected=null;tested=false;save();update();note("Grid cleared. Start by placing the engine block.")};
 $("dyno").onclick=()=>{const ready=["block","crank","pistons","rods","head"].every(k=>installed[k]);if(!ready){note("Dyno locked: place the block, crankshaft, pistons, rods and cylinder head.");return}tested=true;if(mode==="career")credits+=150;save();update();note("Dyno test complete! Estimated output: "+$("hp").textContent+" · "+$("torque").textContent+".")};
