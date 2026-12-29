@@ -1,0 +1,19 @@
+{
+  "name": "Create an Engine",
+  "short_name": "Create Engine",
+  "description": "A 2D engine building workshop and career game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10171e",
+  "theme_color": "#10171e",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
