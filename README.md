@@ -9,6 +9,7 @@ When GitHub Pages is enabled, open: https://krlspdev.github.io/CREATE-AN-ENGINE/
 - Responsive workshop UI for mobile and desktop browsers
 - Free Build and Career modes
 - Snap-to-grid placement for ten engine components
+- Original vector sprite atlas with individually illustrated 2D engine components
 - Component prerequisites, collision checks and 90-degree placement rotation
 - Component filters and delete tool
 - Engine overview with estimated horsepower, torque, RPM and reliability
