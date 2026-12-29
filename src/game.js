@@ -99,4 +99,9 @@ $("exportBuild").onclick=()=>{const data={game:"Create an Engine",version:2,inst
 $("importBuild").onclick=()=>$("importFile").click();
 $("importFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data.installed||typeof data.installed!=="object")throw Error("Invalid build file");const clean={};for(const [id,v] of Object.entries(data.installed)){const p=getPart(id);if(!p||!Number.isInteger(v.x)||!Number.isInteger(v.y)||v.x<0||v.y<0||!Number.isInteger(v.w)||!Number.isInteger(v.h)||v.x+v.w>COLS||v.y+v.h>ROWS)throw Error("Invalid component placement");if(Object.values(clean).some(o=>v.x<o.x+o.w&&v.x+v.w>o.x&&v.y<o.y+o.h&&v.y+v.h>o.y))throw Error("Overlapping parts in file");clean[id]=v}installed=clean;tested=!!data.tested;save();update();note("Build imported successfully.")}catch(err){note("Could not import: "+err.message)}e.target.value=""};
 $("soundBtn").onclick=()=>note("Sound effects will be added in a later update.");
+
+let installPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installBtn").hidden=false});
+$("installBtn").onclick=async()=>{if(!installPrompt){note("Use your browser menu and choose Install app or Add to Home screen.");return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installBtn").hidden=true};
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>note("Offline mode could not be enabled in this browser.")))}
 update();note("Select ENGINE BLOCK, then tap the grid to place it.");
