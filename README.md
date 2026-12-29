@@ -1,41 +1,38 @@
 # Create an Engine
 
-**Create an Engine** is an original 2D engine-construction sandbox for Android and PC, inspired by the creative build-and-test loop of engine-building games. It uses its own interface, component layout and game code.
+**Create an Engine** is a 2D career garage and engine-building racing game for Android and PC. It uses an original workshop, component art and driving/racing interface.
 
 ## Play
-When GitHub Pages is enabled, open: https://krlspdev.github.io/CREATE-AN-ENGINE/
+https://krlspdev.github.io/CREATE-AN-ENGINE/
 
-## Current features
-- Responsive workshop UI for mobile and desktop browsers
-- Free Build and Career modes
-- Snap-to-grid placement for ten engine components
-- Original vector sprite atlas with individually illustrated 2D engine components
-- Component prerequisites, collision checks and 90-degree placement rotation
-- Component filters and delete tool
-- Engine overview with estimated horsepower, torque, RPM and reliability
-- Dyno test with a simple performance curve
-- Career contracts, credit rewards and component costs
-- Automatic local save in the browser
-- Export and import builds as JSON files
-- Installable PWA manifest and service worker for offline caching
+## Current gameplay
+- Landscape-first 2D garage layout
+- Career progression only; no Free Build mode
+- Inline-4 and V8 engine model choices
+- Place and rotate ten illustrated engine components
+- Long-press the engine control to start or stop
+- Adjustable throttle, power output, RPM limit, cooling and fuel mixture
+- Temperature safety cutoff automatically shuts the engine down at the redline
+- Passive career credits while the engine runs
+- Optional thruster upgrade and hold-to-boost control
+- Live dyno strip with speed, RPM, power and temperature
+- KM/H and MPH display options
+- Gear up/down controls
+- Short rival races with career credit rewards
+- Local career saving in the browser
 
-## How to play
-1. Choose **Free Build** or **Career**.
-2. Select **Engine block** in the parts catalog.
-3. Tap an empty area on the grid to place it.
-4. Add the crankshaft, pistons, connecting rods and cylinder head.
-5. Add optional components to increase the game's estimated output.
-6. Run the dyno. In Career, complete the contract goals to earn credits.
-
-Use **ROTATE** before placing a selected part. Use **DELETE PART** to remove a placed component. Export a build to keep a portable JSON copy.
-
-## Run locally
-Open `index.html` in a modern browser. PWA installation and offline caching require HTTPS or localhost; GitHub Pages provides HTTPS.
-
-## Publish with GitHub Pages
-In the repository, open **Settings → Pages**. Choose **Deploy from a branch**, select **main** and **/(root)**, then save. Wait for the Pages deployment to finish before opening the play link.
+## Controls
+1. Rotate your device to landscape.
+2. Choose Inline-4 or V8.
+3. Install the engine block, crankshaft, pistons, rods and cylinder head.
+4. Long-press **HOLD TO START** to run the engine.
+5. Adjust throttle and tuning. The engine shuts down automatically if it overheats.
+6. Shift gears and race rivals to earn more credits.
+7. Buy a thruster when you have enough credits and hold Boost while driving.
 
 ## Notes
-- Progress is stored in the browser on the current device. Use Export Build to move a build to another device.
-- Performance values are simplified gameplay estimates, not real engineering calculations.
-- This is an actively developed prototype; multiplayer, advanced engine physics, audio, save slots and more component families are future work.
+- This is a single-player prototype. Rivals are simulated; online multiplayer is not implemented.
+- Speed, horsepower, heat and income are simplified game mechanics, not real vehicle or engine simulation.
+- Career progress is stored locally in the browser on the current device.
+- Landscape orientation is requested for installed PWA use. Mobile browser orientation may still depend on the device/browser.
+- GitHub Pages must be enabled under **Settings → Pages → Deploy from a branch → main → /(root)**.
