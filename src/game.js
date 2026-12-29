@@ -36,19 +36,54 @@ function catalog(){
   d.onclick=choose;d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose()}};$("catalog").appendChild(d);
  });
 }
+function drawPart(id,v){
+ const p=getPart(id),x=v.x*CELL,y=v.y*CELL,w=v.w*CELL,h=v.h*CELL,cx=x+w/2,cy=y+h/2;
+ ctx.save();ctx.translate(x,y);
+ const rounded=(xx,yy,ww,hh,r,fill,stroke="#24333b")=>{ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(xx,yy,ww,hh,r);ctx.fill();ctx.stroke()};
+ const metal="#9aabb3",dark="#354751",light="#c2cdd1",gold="#d69a43";
+ // Every installed component is a distinct 2D illustration, not a text tile.
+ if(id==="block"){
+  rounded(3,4,w-6,h-8,8,"#627987");rounded(12,10,w-24,h-20,5,"#344954");
+  for(let n=0;n<4;n++){ctx.fillStyle="#17252d";ctx.beginPath();ctx.arc(25+n*48,h*.48,17,0,Math.PI*2);ctx.fill();ctx.strokeStyle=metal;ctx.lineWidth=4;ctx.stroke()}
+  ctx.fillStyle=light;ctx.font="bold 11px Arial";ctx.textAlign="center";ctx.fillText("INLINE ENGINE BLOCK",w/2,h-12);
+ }else if(id==="crank"){
+  ctx.strokeStyle=metal;ctx.lineWidth=7;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(8,h/2);ctx.lineTo(w-8,h/2);ctx.stroke();
+  for(let n=0;n<4;n++){const xx=18+n*(w-36)/3;ctx.fillStyle=gold;ctx.beginPath();ctx.arc(xx,h/2,8,0,Math.PI*2);ctx.fill();ctx.strokeStyle=dark;ctx.lineWidth=2;ctx.stroke()}
+ }else if(id==="pistons"){
+  for(let n=0;n<4;n++){const xx=8+n*(w-34)/3;rounded(xx,4,25,h-8,4,light,dark);ctx.strokeStyle=dark;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(xx+4,12);ctx.lineTo(xx+21,12);ctx.moveTo(xx+4,17);ctx.lineTo(xx+21,17);ctx.stroke();ctx.fillStyle=gold;ctx.fillRect(xx+10,h-13,5,8)}
+ }else if(id==="rods"){
+  ctx.strokeStyle=metal;ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(12,h/2);ctx.lineTo(w-12,h/2);ctx.stroke();
+  [12,w-12].forEach(xx=>{ctx.fillStyle=gold;ctx.beginPath();ctx.arc(xx,h/2,7,0,Math.PI*2);ctx.fill();ctx.strokeStyle=dark;ctx.lineWidth=2;ctx.stroke()});
+ }else if(id==="head"){
+  rounded(3,5,w-6,h-10,7,"#84959d");for(let n=0;n<4;n++){const xx=22+n*48;ctx.fillStyle="#263943";ctx.beginPath();ctx.arc(xx,h/2,10,0,Math.PI*2);ctx.fill();ctx.strokeStyle=gold;ctx.lineWidth=3;ctx.stroke()}
+  ctx.fillStyle=light;ctx.font="bold 10px Arial";ctx.textAlign="center";ctx.fillText("CYLINDER HEAD",w/2,h-8);
+ }else if(id==="cam"){
+  ctx.strokeStyle=metal;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(7,h/2);ctx.lineTo(w-7,h/2);ctx.stroke();for(let n=0;n<6;n++){const xx=15+n*(w-30)/5;ctx.fillStyle=gold;ctx.beginPath();ctx.ellipse(xx,h/2-5,7,12,n*.4,0,Math.PI*2);ctx.fill()}
+ }else if(id==="intake"||id==="exhaust"){
+  const col=id==="intake"?"#6e9ba9":"#b47b50";rounded(4,5,w-8,h-10,6,col);
+  for(let n=0;n<4;n++){const xx=14+n*(w-28)/3;ctx.strokeStyle=light;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(xx,h-8);ctx.quadraticCurveTo(xx-5,h/2,xx+5,8);ctx.stroke()}
+ }else if(id==="fuel"){
+  rounded(4,4,w-8,h-8,6,"#a77d42");ctx.fillStyle=light;ctx.fillRect(w/2-3,8,6,h-16);ctx.fillStyle=gold;ctx.beginPath();ctx.arc(w/2,h/2,6,0,Math.PI*2);ctx.fill();
+ }else if(id==="turbo"){
+  ctx.fillStyle="#477b8b";ctx.strokeStyle=light;ctx.lineWidth=3;ctx.beginPath();ctx.arc(w/2,h/2,Math.min(w,h)*.38,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#263943";ctx.beginPath();ctx.arc(w/2,h/2,Math.min(w,h)*.2,0,Math.PI*2);ctx.fill();ctx.strokeStyle=gold;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(w/2,h/2);ctx.lineTo(w*.82,h*.22);ctx.stroke();
+ }
+ ctx.restore();
+}
 function draw(){
- ctx.clearRect(0,0,900,510);ctx.fillStyle="#17232c";ctx.fillRect(0,0,900,510);ctx.strokeStyle="#2b3e49";ctx.lineWidth=1;
+ ctx.clearRect(0,0,900,510);ctx.fillStyle="#172630";ctx.fillRect(0,0,900,510);
+ // Subtle workshop wall and floor, with a clear 2D snap grid.
+ const wall=ctx.createLinearGradient(0,0,0,510);wall.addColorStop(0,"#1b2b35");wall.addColorStop(.72,"#1a2a33");wall.addColorStop(.721,"#29383e");wall.addColorStop(1,"#29383e");ctx.fillStyle=wall;ctx.fillRect(0,0,900,510);
+ ctx.strokeStyle="rgba(133,163,177,.16)";ctx.lineWidth=1;
  for(let x=0;x<=900;x+=CELL){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,510);ctx.stroke()}
  for(let y=0;y<=510;y+=CELL){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(900,y);ctx.stroke()}
- Object.entries(installed).forEach(([id,v])=>{const p=getPart(id),x=v.x*CELL,y=v.y*CELL,w=v.w*CELL,h=v.h*CELL;
-  ctx.fillStyle=id==="block"?"#526a78":id==="turbo"?"#426b7a":id==="fuel"?"#806239":id==="exhaust"?"#76594a":"#52606b";
-  ctx.strokeStyle=deleteMode?"#df6b5e":"#d1a15b";ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x+2,y+2,w-4,h-4,5);ctx.fill();ctx.stroke();
-  ctx.fillStyle="#f1f5f6";ctx.font="bold 12px Arial";ctx.textAlign="center";ctx.fillText(p.symbol,x+w/2,y+h/2+4);ctx.textAlign="left";
- });
+ // Bench baseline
+ ctx.fillStyle="#3b4b50";ctx.fillRect(0,478,900,4);ctx.fillStyle="#1b252b";ctx.fillRect(0,482,900,28);
+ Object.entries(installed).forEach(([id,v])=>drawPart(id,v));
  if(selected){const p=getPart(selected),s=sizeFor(p),x=Math.max(0,Math.min(COLS-s.w,Math.floor(hover.x/CELL))),y=Math.max(0,Math.min(ROWS-s.h,Math.floor(hover.y/CELL))),ok=!occupied(x,y,s.w,s.h);
-  ctx.fillStyle=ok?"rgba(240,164,60,.22)":"rgba(220,80,70,.22)";ctx.strokeStyle=ok?"#f0a43c":"#e65c50";ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(x*CELL+2,y*CELL+2,s.w*CELL-4,s.h*CELL-4);ctx.fillRect(x*CELL+2,y*CELL+2,s.w*CELL-4,s.h*CELL-4);ctx.setLineDash([]);
+  ctx.fillStyle=ok?"rgba(240,164,60,.20)":"rgba(220,80,70,.2)";ctx.strokeStyle=ok?"#f0a43c":"#e65c50";ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(x*CELL+2,y*CELL+2,s.w*CELL-4,s.h*CELL-4);ctx.fillRect(x*CELL+2,y*CELL+2,s.w*CELL-4,s.h*CELL-4);ctx.setLineDash([]);
  }
- ctx.fillStyle="#a9bac4";ctx.font="12px Arial";ctx.fillText(deleteMode?"DELETE MODE · TAP AN INSTALLED PART":"SNAP GRID · SELECT A PART, THEN TAP TO PLACE",16,18);
+ ctx.fillStyle="#d4e0e5";ctx.font="bold 11px Arial";ctx.fillText(deleteMode?"DELETE MODE · TAP A PART":"2D WORKSHOP · PLACE PARTS ON THE GRID",16,19);
 }
 function graphDraw(power=0,torque=0){
  const c=$("dynoGraph"),g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);g.strokeStyle="#293b45";g.lineWidth=1;
